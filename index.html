@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chanez Hamdad — Director</title>
+<meta name="claude:search" content="Portfolio site of a film director and editor, in English: full-screen showreel cycling through her films, a Works list of giant titles with a sticky video preview, vertical visual poems, project pages with excerpt, credits and stills, an About page on electric blue with a portrait, and Contact on red. Black, very bold extended grotesque, red, blue and pale yellow, film grain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a film's end credits — brut, chaud, l'image d'abord
+   IDEA: la DA d'origine (bandeau noir, titres géants étendus, grain) + la respiration d'un site de réal : liste, compteur, pilule de filtre
+   PICTURE: les films de Chanez en plein cadre, teintés de leurs propres couleurs
+   COLOUR and TYPE: noir, rouge #E1261C, bleu #1E3BFF, jaune pâle #EAF27C, crème #EDE6E1 ; Archivo étendue 900 / 800 / 600
+   LAYOUT: bandeau collant, vues par hash, grille décalée aérée, index en lignes */
+:root{color-scheme:dark;--bg:#000;--ink:#EDE6E1;--red:#E1261C;--blue:#1E3BFF;--yel:#EAF27C;--night:#05060F;--dim:#8f8a85}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.x{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.88;margin:0}
+.n{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.02em}
+.m{font-weight:600;font-size:13px;letter-spacing:.03em;text-transform:uppercase}
+.band{padding:clamp(48px,7vw,96px) max(4vw,16px)}
+.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.2;mix-blend-mode:overlay;pointer-events:none}
+.hl{background:var(--yel);color:#000;padding:2px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.view:not(.on){display:none!important}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 24px}
+.head h2{font-size:clamp(40px,6vw,80px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:#000;color:var(--yel);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 max(4vw,16px);height:48px}
+.nav a{display:flex;align-items:center;min-height:44px;position:relative}
+.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--yel)}
+.nav .home{color:var(--ink)}
+.nav .mb{display:none}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--red);color:#000;display:none;flex-direction:column;justify-content:center;gap:10px;padding:24px}
+.sheet.open{display:flex}
+.sheet a{font-size:44px}
+.sheet .cl{position:absolute;top:12px;right:16px;min-height:44px}
+@media(max-width:760px){.nav a:not(.home){display:none}.nav .mb{display:flex;align-items:center;min-height:44px}}
+</style>
+<nav class="nav" aria-label="Main navigation">
+  <a href="#" class="n home">Chanez Hamdad</a>
+  <a href="#works" class="n" data-r="works">Works</a>
+  <a href="#visual-poems" class="n" data-r="poems">Visual poems</a>
+  <a href="#about" class="n" data-r="about">About</a>
+  <a href="#contact" class="n" data-r="contact">Contact</a>
+  <button class="n mb" id="mOpen">Menu</button>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <button class="n cl" id="mClose">Close ✕</button>
+  <a class="x" href="#">Home</a><a class="x" href="#works">Works</a><a class="x" href="#visual-poems">Visual poems</a><a class="x" href="#about">About</a><a class="x" href="#contact">Contact</a>
+</div>
+
+<!-- HOME -->
+<style>
+.hero{position:relative;height:calc(100svh - 48px);min-height:520px;overflow:hidden;background:var(--night)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.slide.on{opacity:1}
+.slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:#000;opacity:.22}
+.corners{position:absolute;top:20px;left:max(4vw,16px);right:max(4vw,16px);display:flex;justify-content:space-between;gap:12px}
+.rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{position:absolute;left:max(3vw,12px);bottom:clamp(20px,4vw,40px);font-size:clamp(52px,8.5vw,136px);color:var(--red)}
+.ctl{position:absolute;right:max(4vw,16px);bottom:clamp(24px,4vw,44px);width:min(300px,36vw)}
+.ctl .t{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+.bar{height:4px;background:rgba(237,230,225,.25);margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--yel)}
+.arr{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.arr button,.arr a{min-width:44px;min-height:44px;border:1px solid var(--ink);border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 14px}
+.arr a{background:var(--yel);color:#000;border-color:var(--yel)}
+@media(max-width:760px){.corners span:nth-child(2){display:none}.ctl{left:16px;right:16px;width:auto;bottom:16px}.hero h1{bottom:150px;font-size:clamp(48px,15vw,80px)}}
+</style>
+<section class="view hero" id="v-home" aria-label="Home">
+  <div id="slides"></div>
+  <div class="shade"></div>
+  <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg>
+  <h1 class="x">Chanez<br>Hamdad</h1>
+  <div class="ctl m"><div class="t"><b id="cnt">01 / 06</b><span id="ttl"></span></div><div class="bar"><i id="prog"></i></div>
+    <div class="arr"><button id="prev" aria-label="Previous film">←</button><button id="next" aria-label="Next film">→</button><a id="play" href="#">Watch</a></div></div>
+</section>
+
+<!-- WORKS -->
+<style>
+.wk{position:relative;min-height:calc(100svh - 48px);display:flex;flex-direction:column}
+.wk .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(28px,4vw,48px) max(4vw,16px) 20px}
+.wk .top h2{font-size:clamp(40px,6vw,80px)}
+.wk .ctr{display:flex;align-items:center;gap:10px}
+.wk .ctr button{min-width:44px;min-height:44px;border:1px solid var(--ink);border-radius:999px}
+.wk .ctr button:hover{background:var(--ink);color:#000}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(4vw,16px);scrollbar-width:none;flex:1;align-items:stretch}
+.strip::-webkit-scrollbar{display:none}
+.fr{flex:0 0 auto;width:min(calc(58svh * 16 / 9),80vw);scroll-snap-align:center;display:flex;flex-direction:column;gap:12px}
+.fr .cv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.fr .shade{position:absolute;inset:0;background:#000;opacity:.25;transition:opacity .5s}
+.fr.on .shade{opacity:.1}
+.fr .cv img,.fr .cv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fr video{opacity:0;transition:opacity .5s}
+.fr.on video{opacity:1}
+.fr .tw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;filter:blur(4.5px);transition:filter .5s;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.wk[data-v=g2] .fr .tw{filter:blur(2.8px)}
+.wk[data-v=g3] .fr .tw{filter:blur(2px)}
+.wk .fr.on .tw{filter:blur(0)}
+.fr.on .tw{filter:blur(0)}
+.fr .ar{font-size:clamp(14px,1.6vw,24px);text-align:center}
+.fr .big{width:100%;text-align:center;white-space:normal;text-wrap:balance;line-height:.92;padding:0 6%;font-size:clamp(40px,7vw,120px)}
+.fr .lab{display:flex;justify-content:space-between;gap:12px}
+.fr .lab b{font-weight:800;font-stretch:125%}
+.fp{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:25;display:none}
+body.r-works .fp{display:block}
+.fp .bt{display:flex;align-items:center;gap:28px;min-height:52px;padding:0 8px 0 22px;border-radius:999px;background:#000;border:1px solid var(--yel);color:var(--yel);white-space:nowrap}
+.fp .bt em{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--yel);color:#000;display:flex;align-items:center;justify-content:center}
+.fp ul{list-style:none;margin:0 0 8px;padding:8px;background:#000;border:1px solid var(--yel);display:none}
+.fp.open ul{display:block}
+.fp li button{display:block;width:100%;text-align:left;padding:12px 16px;min-height:44px}
+.fp li button[aria-pressed=true]{background:var(--yel);color:#000}
+@media(max-width:760px){.wk{min-height:0}.strip{flex:none}.fr{width:86vw}.wk .top{flex-wrap:wrap}}
+.tools{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.vw{display:flex;align-items:center;gap:4px}
+.vw span{opacity:.6;margin-right:8px}
+.vw button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink);opacity:.55;transition:opacity .2s}
+.vw button:hover{opacity:1}
+.vw button[aria-pressed=true]{opacity:1;color:var(--yel)}
+.wk[data-v=g2] .strip,.wk[data-v=g3] .strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px;overflow:visible;scroll-snap-type:none;padding-bottom:20px}
+.wk[data-v=g3] .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wk[data-v=g2] .fr,.wk[data-v=g3] .fr{width:auto}
+.wk[data-v=g3] .fr .big{font-size:clamp(24px,3vw,48px)}
+.wk[data-v=g2] .fr .big{font-size:clamp(28px,4.5vw,72px)}
+.wk:not([data-v=s]) .ctr{display:none}
+@media(max-width:760px){.wk[data-v=g2] .strip{grid-template-columns:1fr}.wk[data-v=g3] .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 8px}.wk[data-v=g3] .fr .lab{font-size:11px}}
+</style>
+<section class="view wk" id="v-works" data-v="s">
+  <div class="top"><h2 class="x">Works</h2><div class="tools"><div class="vw n" role="group" aria-label="View"><button data-v="s" aria-pressed="true" aria-label="Slide view" title="Slide"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="1" y="2" width="14" height="12" fill="currentColor"/><rect x="17" y="2" width="4" height="12" fill="currentColor" opacity=".45"/></svg></button><button data-v="g2" aria-pressed="false" aria-label="Large grid" title="Large grid"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="7" height="7" fill="currentColor"/><rect x="10" y="1" width="7" height="7" fill="currentColor"/><rect x="1" y="10" width="7" height="7" fill="currentColor"/><rect x="10" y="10" width="7" height="7" fill="currentColor"/></svg></button><button data-v="g3" aria-pressed="false" aria-label="Small grid" title="Small grid"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="4.4" height="4.4" fill="currentColor"/><rect x="6.8" y="1" width="4.4" height="4.4" fill="currentColor"/><rect x="12.6" y="1" width="4.4" height="4.4" fill="currentColor"/><rect x="1" y="6.8" width="4.4" height="4.4" fill="currentColor"/><rect x="6.8" y="6.8" width="4.4" height="4.4" fill="currentColor"/><rect x="12.6" y="6.8" width="4.4" height="4.4" fill="currentColor"/><rect x="1" y="12.6" width="4.4" height="4.4" fill="currentColor"/><rect x="6.8" y="12.6" width="4.4" height="4.4" fill="currentColor"/><rect x="12.6" y="12.6" width="4.4" height="4.4" fill="currentColor"/></svg></button></div><div class="ctr m"><b id="wc">01 / 06</b><button id="wp" aria-label="Previous film">←</button><button id="wn" aria-label="Next film">→</button></div></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Films, scroll sideways"></div>
+  <div style="height:96px"></div>
+</section>
+<div class="fp" id="fp"><ul id="fl"></ul><button class="bt n" id="fbt" aria-expanded="false"><span id="fcur">All films</span><em>☰</em></button></div>
+
+<!-- POEMS -->
+<style>
+.poems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.poems button{display:block;text-align:left;cursor:zoom-in}
+.poems .v{position:relative;aspect-ratio:9/16;overflow:hidden}
+.poems img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.poems button:hover img{transform:scale(1.03)}
+.poems .lab{margin-top:10px}
+@media(max-width:760px){.poems{grid-template-columns:1fr 1fr}}
+</style>
+<section class="view band" id="v-poems">
+  <div class="head"><h2 class="x">Visual poems</h2><span class="m" style="opacity:.7">Vertical · Algiers</span></div>
+  <div class="poems" id="poems"></div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.about{background:var(--blue);color:var(--yel);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;min-height:calc(100svh - 48px)}
+.about .txt{grid-column:3/span 6;display:flex;flex-direction:column;gap:18px}
+.about .lead{font-size:clamp(26px,3vw,40px);line-height:1.02}
+.about p{margin:0;font-size:17px;max-width:36em;color:var(--ink)}
+.about .por{grid-column:span 4;position:relative;align-self:start}
+.about .por img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+@media(max-width:860px){.about>*{grid-column:1/-1!important}}
+</style>
+<section class="view band about" id="v-about">
+  <span class="n" style="grid-column:span 2">About</span>
+  <div class="txt">
+    <p class="x lead">The gesture before the word.</p>
+    <p>Chanez Hamdad is a director and editor. Her films live in the space between people and the places that hold them: a crowd breathing as one, a hand kneading bread, a face lit by a phone in the dark, a body dancing alone on a rooftop.</p>
+    <p>She works close. Close to faces, to skin, to the small rituals most cameras walk past. What draws her is not the event but what it leaves behind: the pause after the chant, the light that stays once everyone has gone.</p>
+    <p>Directing and editing her own films, she writes them twice, once with the camera and once in the cut, and trusts rhythm to carry what words cannot. Music videos, commercials, fiction, documentary and visual poems are for her the same search in different forms: how to make memory visible, and how to hold it long enough to be felt.</p>
+  </div>
+  <div class="por"><img src="media/portrait.jpg" alt="Portrait of Chanez Hamdad in red light, surrounded by light stands"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg></div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.contact{background:var(--red);color:#000;min-height:calc(100svh - 48px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.contact .big{font-size:clamp(26px,5vw,84px);overflow-wrap:anywhere;text-transform:lowercase}
+.contact .big:hover{color:var(--ink)}
+</style>
+<section class="view band contact" id="v-contact">
+  <span class="n">Email</span><a class="x big" href="mailto:chanez.hamdad@gmail.com">chanez.hamdad@gmail.com</a>
+  <span class="n" style="margin-top:28px">Instagram</span><a class="x big" href="https://www.instagram.com/chanezhamdad/">@chanezhamdad</a>
+</section>
+
+<!-- PROJECT -->
+<style>
+.phero{position:relative;height:calc(100svh - 48px);min-height:480px;overflow:hidden;background:#000}
+.phero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phero .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.phero .c{position:absolute;left:16px;right:16px;bottom:clamp(28px,6vw,64px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.phero .pa{display:block;align-self:stretch;font-size:clamp(44px,8vw,140px);line-height:.92;text-wrap:balance}
+.phero h1{font-size:clamp(44px,8vw,140px);white-space:normal;text-wrap:balance;line-height:.92;align-self:stretch}
+.back{position:fixed;top:60px;left:max(4vw,16px);z-index:26;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:#000;border:1px solid var(--yel);color:var(--yel)}
+.back:hover{background:var(--yel);color:#000}
+.pend{display:grid;grid-template-columns:1fr 1fr}
+.pend .bk{display:flex;align-items:center;gap:16px;background:#000;color:var(--yel);padding:26px max(4vw,16px);border-top:1px solid #222}
+.pend .bk .x{font-size:clamp(24px,3vw,40px)}
+.pend .bk:hover .x{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){.pend{grid-template-columns:1fr}}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:0}
+.info dt{opacity:.6}.info dd{margin:0;font-stretch:125%;font-weight:800}
+.info p{margin:0;font-size:clamp(18px,1.8vw,24px);line-height:1.35;max-width:34em}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st button{display:block;cursor:zoom-in;overflow:hidden}
+.st img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .8s}
+.st button:hover img{transform:scale(1.03)}
+.st button:first-child{grid-column:1/-1}.st button:first-child img{aspect-ratio:2.2/1}
+.next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--red);color:#000;padding:26px max(4vw,16px)}
+.next .x{font-size:clamp(24px,3vw,40px)}
+.next:hover .x{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:760px){.info{grid-template-columns:1fr}.st{grid-template-columns:1fr 1fr}.st button:first-child img{aspect-ratio:4/3}}
+</style>
+<article class="view" id="v-proj"></article>
+
+
+<style>
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain}
+.lb button{position:absolute;min-width:48px;min-height:48px;color:var(--yel)}
+.lb .cl{top:12px;right:16px}.lb .pv{left:8px;top:50%;transform:translateY(-50%)}.lb .nv{right:8px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;opacity:.7}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <img id="lbImg" alt="">
+  <button class="n cl" id="lbX">Close ✕</button><button class="x pv" id="lbP" aria-label="Previous" style="font-size:32px">←</button><button class="x nv" id="lbN" aria-label="Next" style="font-size:32px">→</button>
+  <span class="m cnt" id="lbC"></span>
+</div>
+
+<script>
+{
+const RM=[['Director','Chanez Hamdad'],['Editor','Chanez Hamdad']];
+const F=[
+ {id:'showreel',t:'Showreel 2023',cat:'Showreel',who:'',y:'2023',cr:RM,g:['#B3121F','#3A0208']},
+ {id:'maylin',t:'Maylin',cat:'Music video',who:'TIF',y:'',cr:[...RM,['Colourist','Chafik Belmahi']],g:['#5FA3B8','#B0703C']},
+ {id:'helas',t:'Hélas',cat:'Music video',who:'TIF ft. SDM',y:'',cr:RM,g:['#E04A2E','#5A1A6B']},
+ {id:'coupole',t:'Coupole',cat:'Commercial',who:'TIF',y:'',cr:RM,g:['#E0B356','#2F6466']},
+ {id:'intro',t:'Intro',cat:'',who:'TIF',y:'',cr:RM,g:['#000','#000']},
+ {id:'palestine',t:'Powerless',cat:'Fiction & Doc',who:'',y:'',cr:RM,g:['#7C8A3E','#8A4B2A']},
+ {id:'ticia',t:'Release',cat:'',who:'',y:'',cr:RM,g:['#6FB4CC','#5C7F3A']}
+];
+const POEMS=[1,2,3,4].map(i=>({i,src:`media/poem-${i}.jpg`}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const grain='<svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#g)"/></svg>';
+
+/* fit huge titles to their box */
+function fitAll(){document.querySelectorAll('.big,.phero h1,.phero .pa').forEach(el=>{el.style.fontSize='';const w=el.clientWidth,s=el.scrollWidth;if(w>0&&s>w)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*w/s*.97)+'px'})}
+new ResizeObserver(fitAll).observe(document.body);document.fonts&&document.fonts.ready.then(fitAll);
+
+/* HOME */
+const slides=$('slides');let cur=0,start=0;const DUR=8000;
+slides.innerHTML=F.map((f,i)=>`<div class="slide${i?'':' on'}"><img src="media/${f.id}.jpg" alt=""><video muted loop playsinline preload="${i?'none':'auto'}" data-src="media/${f.id}.mp4"></video></div>`).join('');
+const sl=[...slides.children];
+function show(i){
+  sl[cur].classList.remove('on');sl[cur].querySelector('video').pause();
+  cur=(i+F.length)%F.length;const s=sl[cur];s.classList.add('on');
+  const v=s.querySelector('video');if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{});
+  $('cnt').textContent=pad(cur+1)+' / '+pad(F.length);$('ttl').textContent=F[cur].t+(F[cur].who?' — '+F[cur].who:'');$('play').href='#p-'+F[cur].id;start=performance.now();
+}
+function tick(now){if(document.body.classList.contains('r-home')){const p=Math.min(1,(now-start)/DUR);$('prog').style.width=p*100+'%';if(p>=1)show(cur+1)}requestAnimationFrame(tick)}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);show(0);requestAnimationFrame(tick);
+
+/* WORKS */
+const CATS=['All films','Fiction & Doc','Commercial','Music video','Showreel'];let fc='All films';
+const strip=$('strip');let frames=[],wi=0;
+const touch=matchMedia('(hover:none)').matches;
+function vplay(a,on){const v=a.querySelector('video');if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});a.classList.add('on')}else{v.pause();a.classList.remove('on')}}
+function renderWorks(){
+  const list=F.filter(f=>fc==='All films'||f.cat===fc);
+  strip.innerHTML=list.map(f=>`<a class="fr" href="#p-${f.id}"><div class="cv"><img src="media/${f.id}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/${f.id}.mp4"></video><div class="shade"></div><div class="tw"><div class="x big">${esc(f.t)}</div>${f.who?`<div class="x big">${esc(f.who)}</div>`:''}</div>${grain}</div><div class="lab m"><span><b>${pad(F.indexOf(f)+1)}</b></span><span style="opacity:.7">${esc(f.cat||'TBC')}</span></div></a>`).join('')||'<p class="m" style="opacity:.7">Nothing here yet.</p>';
+  frames=[...strip.querySelectorAll('.fr')];strip.scrollLeft=0;wi=0;upd();
+  if(!touch)frames.forEach(a=>{a.onmouseenter=()=>vplay(a,true);a.onmouseleave=()=>vplay(a,false)});
+  $('fl').innerHTML=CATS.map(c=>`<li><button class="n" aria-pressed="${c===fc}" data-c="${esc(c)}">${esc(c)}</button></li>`).join('');
+  $('fcur').textContent=fc;requestAnimationFrame(fitAll);
+}
+function upd(){
+  if(!frames.length){$('wc').textContent='00 / 00';return}
+  const mid=strip.scrollLeft+strip.clientWidth/2;let best=0,bd=1e9;
+  frames.forEach((f,i)=>{const c=f.offsetLeft+f.offsetWidth/2,d=Math.abs(c-mid);if(d<bd){bd=d;best=i}});
+  wi=best;$('wc').textContent=pad(wi+1)+' / '+pad(frames.length);
+  if(touch)frames.forEach((f,i)=>vplay(f,i===wi&&document.body.classList.contains('r-works')));
+}
+function go(i){i=Math.max(0,Math.min(frames.length-1,i));const f=frames[i];if(f)strip.scrollTo({left:f.offsetLeft-(strip.clientWidth-f.offsetWidth)/2,behavior:'smooth'})}
+$('wp').onclick=()=>go(wi-1);$('wn').onclick=()=>go(wi+1);
+let st;strip.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(upd,80)},{passive:true});
+strip.addEventListener('wheel',e=>{if($('v-works').dataset.v==='s'&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();strip.scrollLeft+=e.deltaY}},{passive:false});
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(wi+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(wi-1)}});
+function setView(v){$('v-works').dataset.v=v;document.querySelectorAll('.vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));try{localStorage.setItem('ch-view',v)}catch(e){}requestAnimationFrame(()=>{fitAll();upd()})}
+document.querySelector('.vw').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
+try{const v=localStorage.getItem('ch-view');if(['s','g2','g3'].includes(v))setView(v)}catch(e){}
+$('fbt').onclick=()=>$('fbt').setAttribute('aria-expanded',$('fp').classList.toggle('open'));
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;fc=b.dataset.c;$('fp').classList.remove('open');renderWorks()};
+renderWorks();
+
+/* POEMS */
+$('poems').innerHTML=POEMS.map((p,j)=>`<button data-i="${j}"><div class="v"><img src="${p.src}" alt="Visual poem ${p.i}" loading="lazy">${grain}</div><div class="lab m"><span>${pad(p.i)}</span><span style="opacity:.7">Visual poem</span></div></button>`).join('');
+$('poems').onclick=e=>{const b=e.target.closest('button');if(b)lbOpen(POEMS.map(p=>p.src),+b.dataset.i)};
+
+/* PROJECT */
+function project(id){
+  const i=F.findIndex(f=>f.id===id);if(i<0)return false;const f=F[i],n=F[(i+1)%F.length];
+  const cr=[['Category',f.cat||'TBC'],...(f.who?[['Artist',f.who]]:[]),...f.cr,['Year',f.y||'TBC']];
+  const shots=[1,2,3,4,5,6,7].map(k=>`media/${f.id}-${k}.jpg`);
+  $('v-proj').innerHTML=`<section class="phero"><video src="media/${f.id}.mp4" poster="media/${f.id}.jpg" autoplay muted loop playsinline></video><div class="fade"></div>${grain}
+   <a class="back n" href="#works">← Back</a>
+   <div class="c"><span class="m hl">${esc(f.cat||'Project')}</span><h1 class="x">${esc(f.t)}</h1>${f.who?`<span class="x pa">${esc(f.who)}</span>`:''}<span class="x hl" style="font-size:clamp(14px,1.6vw,20px)">A film by Chanez Hamdad</span></div></section>
+   <section class="band info"><dl class="m">${cr.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl>
+   <div><p>Synopsis to come: the subject, the place, the tone of the film.</p><p class="m" style="opacity:.6;margin-top:16px">Looping excerpt. The full film will be embedded from Vimeo.</p></div></section>
+   <section class="st" aria-label="Stills">${shots.map((s,k)=>`<button data-i="${k}" aria-label="Enlarge still ${k+1}"><img src="${s}" alt="Still ${k+1}, ${esc(f.t)}" loading="lazy"></button>`).join('')}</section>
+   <div class="pend"><a class="bk" href="#works"><span class="x">←</span><span class="x">Back to works</span></a><a class="next" href="#p-${n.id}"><span class="n">Next project</span><span class="x">${esc(n.t)} →</span></a></div>`;
+  $('v-proj').querySelector('.st').onclick=e=>{const b=e.target.closest('button');if(b)lbOpen(shots,+b.dataset.i)};
+  return true;
+}
+
+/* LIGHTBOX */
+let L=[],li=0;const lb=$('lb');
+function lbOpen(a,i){L=a;lbGo(i);lb.classList.add('open');$('lbX').focus()}
+function lbGo(i){li=(i+L.length)%L.length;$('lbImg').src=L[li];$('lbC').textContent=(li+1)+' / '+L.length}
+function lbClose(){lb.classList.remove('open')}
+$('lbX').onclick=lbClose;$('lbP').onclick=()=>lbGo(li-1);$('lbN').onclick=()=>lbGo(li+1);
+lb.onclick=e=>{if(e.target===lb)lbClose()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbGo(li-1);if(e.key==='ArrowRight')lbGo(li+1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbGo(li+(d<0?1:-1));tx=null});
+
+/* MENU */
+$('mOpen').onclick=()=>$('sheet').classList.add('open');$('mClose').onclick=()=>$('sheet').classList.remove('open');
+$('sheet').onclick=e=>{if(e.target.tagName==='A')$('sheet').classList.remove('open')};
+
+/* ROUTER */
+const MAP={'':'home',top:'home',works:'works','visual-poems':'poems',about:'about',contact:'contact'};
+function route(){
+  const h=location.hash.slice(1);let r=MAP[h];
+  if(!r&&h.startsWith('p-')&&project(h.slice(2)))r='proj';
+  if(!r)r='home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+r));
+  document.body.className='r-'+r;
+  document.querySelectorAll('.nav [data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  const hv=sl[cur].querySelector('video');if(r==='home'){hv.play().catch(()=>{});start=performance.now()}else hv.pause();
+  if(r!=='proj')$('v-proj').innerHTML='';
+  frames.forEach(f=>vplay(f,false));if(r==='works')setTimeout(upd,50);
+  lbClose();$('fp').classList.remove('open');
+  scrollTo(0,0);requestAnimationFrame(fitAll);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
