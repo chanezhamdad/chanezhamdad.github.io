@@ -249,7 +249,7 @@ const F=[
  {id:'palestine',t:'Powerless',cat:'Fiction & Doc',who:'',y:'',cr:RM,g:['#7C8A3E','#8A4B2A']},
  {id:'ticia',t:'Release',cat:'',who:'',y:'',cr:RM,g:['#6FB4CC','#5C7F3A']},
  {id:'arabia',t:'Arabia Couture',cat:'Commercial',who:'',y:'',cr:RM,g:['#000','#000']},
- {id:'kamz',t:'Kamz',cat:'',who:'',y:'',cr:RM,g:['#000','#000']}
+ {id:'kamz',t:'L\u2019blad ya rbk',cat:'Fiction & Doc',who:'',y:'2022',pitch:'Application film for the Kourtrajme film school, 2022.',cr:RM,g:['#000','#000']}
 ];
 const POEMS=[1,2,3,4].map(i=>({i,src:`media/poem-${i}.jpg`}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -319,7 +319,7 @@ function project(id){
    <a class="back n" href="#works">← Back</a>
    <div class="c"><span class="m hl">${esc(f.cat||'Project')}</span><h1 class="x">${esc(f.t)}</h1>${f.who?`<span class="x pa">${esc(f.who)}</span>`:''}<span class="x hl" style="font-size:clamp(14px,1.6vw,20px)">A film by Chanez Hamdad</span></div></section>
    <section class="band info"><dl class="m">${cr.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl>
-   <div><p>Synopsis to come: the subject, the place, the tone of the film.</p><p class="m" style="opacity:.6;margin-top:16px">Looping excerpt. The full film will be embedded from Vimeo.</p></div></section>
+   <div><p>${esc(f.pitch||'Synopsis to come: the subject, the place, the tone of the film.')}</p><p class="m" style="opacity:.6;margin-top:16px">Looping excerpt. The full film will be embedded from Vimeo.</p></div></section>
    <section class="st" aria-label="Stills">${shots.map((s,k)=>`<button data-i="${k}" aria-label="Enlarge still ${k+1}"><img src="${s}" alt="Still ${k+1}, ${esc(f.t)}" loading="lazy"></button>`).join('')}</section>
    <div class="pend"><a class="bk" href="#works"><span class="x">←</span><span class="x">Back to works</span></a><a class="next" href="#p-${n.id}"><span class="n">Next project</span><span class="x">${esc(n.t)} →</span></a></div>`;
   $('v-proj').querySelector('.st').onclick=e=>{const b=e.target.closest('button');if(b)lbOpen(shots,+b.dataset.i)};
